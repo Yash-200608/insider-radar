@@ -1,7 +1,32 @@
 # Insider cluster-buy radar
 
+![Python](https://img.shields.io/badge/python-3.12-blue) ![Tests](https://img.shields.io/badge/tests-54%20passing-brightgreen) ![License](https://img.shields.io/badge/license-TBD-lightgrey)
+
 Flags clusters of open-market insider buys (Form 4 code P, officers and directors, 2 or more within 30 days),
 studies returns after them, and shows both in FastAPI and Streamlit on PostgreSQL.
+
+![The dashboard: recent clusters and the event study](docs/dashboard.gif)
+
+## How it works
+
+```mermaid
+flowchart LR
+    A[SEC bulk data sets] --> C[(PostgreSQL)]
+    B[EDGAR Form 4] --> C
+    D[yfinance prices] --> C
+    C --> E[Cluster finder]
+    E --> F[Event study]
+    E --> G[FastAPI] --> H[Streamlit dashboard]
+    F --> G
+```
+
+## What it found
+
+![Clusters found per year](docs/clusters_per_year.png)
+
+![Mean abnormal return after cluster buys, against placebo dates](docs/returns.png)
+
+Read the chart with care. It shows the market model. Over one session the effect stands out from placebo dates with both methods. Over 20 sessions it is borderline with the market model and disappears with the simpler market-adjusted method, and over 60 and 120 sessions it is not distinguishable from placebo. The universe also has survivorship bias (see Limits). This is not investment advice.
 
 ## Setup
 
