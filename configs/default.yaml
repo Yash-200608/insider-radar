@@ -1,0 +1,17 @@
+window_days: 30
+min_insiders: 2
+min_buy_value: 10000
+prices:
+  enabled: true
+  benchmarks: [IWM, SPY]
+study:
+  windows: [1, 20, 60, 120]
+  estimation: [-250, -30]
+  bootstrap: 2000
+  placebo: 200
+universe:
+  size: 80
+  years: 5
+  min_float: 300000000
+  max_float: 10000000000
+  seed: 6

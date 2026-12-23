@@ -1,0 +1,11 @@
+.venv/
+.uv-cache/
+.pgdata/
+.env
+data/
+__pycache__/
+.pytest_cache/
+*.log
+PLAN.md
+SCOPE.md
+PROGRESS.md
